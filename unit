@@ -1,0 +1,21 @@
+import unittest
+from payment import calculate_payment
+
+
+class TestPayment(unittest.TestCase):
+
+    def test_transaction_fee(self):
+        result = calculate_payment(10000)
+        self.assertEqual(result['fee'], 150)
+
+    def test_total_payment(self):
+        result = calculate_payment(10000)
+        self.assertEqual(result['total'], 10150)
+
+    def test_invalid_amount(self):
+        with self.assertRaises(ValueError):
+            calculate_payment(0)
+
+
+if __name__ == '__main__':
+    unittest.main()
