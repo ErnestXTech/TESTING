@@ -1,0 +1,91 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Aptech Pay</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: deepskyblue;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white; /* Changed from green so cornflowerblue text is readable */
+            padding: 35px;
+            width: 420px;
+            border-radius: 15px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            color: cornflowerblue;
+            margin-top: 0;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 15px 0;
+            border: 1px solid cornflowerblue;
+            border-radius: 8px;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: cornflowerblue;
+            color: azure;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: deepskyblue;
+        }
+        .result {
+            background: cornflowerblue;
+            color: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+        .error {
+            color: red;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Aptech Pay</h1>
+        <p>Smart payment calculator</p>
+
+        <form method="post">
+            <label for="amount">Enter Amount</label>
+            <input type="number" step="0.01" name="amount" id="amount" placeholder="Enter Amount" required>
+            <button id="calculator-btn" type="submit">Calculate Payment</button>
+        </form>
+
+        {% if error %}
+            <p class="error" id="error">{{ error }}</p>
+        {% endif %}
+
+        {% if result %}
+            <div class="result" id="result">
+                <p>Transaction fee: ₦{{ "%.2f"|format(result.fee) }}</p>
+                <h2 id="total">₦{{ "%.2f"|format(result.total) }}</h2>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+
